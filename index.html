@@ -379,6 +379,20 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 }
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
 </style>
+
+<style>
+.stypes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stypes button{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.stypes button[aria-pressed="true"]{border-color:var(--sky);background:var(--sky-soft)}
+.stypes .si{font-size:26px;font-family:var(--adult)}.stypes b{font-size:16px}.stypes small{font-size:11px;color:var(--muted)}
+.sto{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border-radius:16px;padding:12px 14px}
+.sto small{display:block;font-size:11px;color:var(--muted);font-weight:700}.sto b{font-size:15px}
+.stoa{text-align:right}.stoa b{font-variant-numeric:tabular-nums}.stoa span{display:block;font-size:12px;color:var(--sky);font-weight:700;font-variant-numeric:tabular-nums}
+.parent .amtbox output{color:var(--sky)}
+.sconf{display:flex;flex-direction:column;align-items:center;background:var(--surface);border-radius:18px;padding:16px}
+.sconf small{font-size:13px;color:var(--muted);font-weight:700}.sconf b{font-size:40px;font-weight:700;color:var(--sky);font-variant-numeric:tabular-nums}
+.parent .tabs .center .i{background:var(--sky)}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -396,7 +410,7 @@ const SHOPS=[['駄菓子屋',120],['コンビニ',150],['本屋さん',480],['�
 const em=c=>(CATS.find(x=>x[0]===c)||['','・'])[1];
 const ccol=c=>c==='未記入'?'var(--paper-rule)':(CATS.find(x=>x[0]===c)||[,,'#999'])[2];
 const yen=n=>n.toLocaleString('ja-JP')+'円';
-const VER=3;
+const VER=4;
 function initial(){return{ver:VER,
   mode:'child',tab:'home',ptab:'home',view:null,sheet:null,toast:null,
   spend:800,save:1000,shop:0,seenC:3,seenP:3,
@@ -410,7 +424,7 @@ function initial(){return{ver:VER,
     {id:5,d:'11/16',place:'駄菓子屋',amt:-150,cat:'おかし・ジュース',why:'その場できめた',feel:'ちょっとこうかい',show:true},
     {id:6,d:'11/16',place:'コンビニ',amt:-150,cat:'おかし・ジュース',why:'その場できめた',feel:'ふつう',show:true},
     {id:7,d:'11/15',place:'おばあちゃん',amt:3000,kind:'income'}],
-  read:{child:['m0','m1','m2'],parent:['m0','m1','m2','r8']},lf:'all',pf:'all',
+  read:{child:['m0','m1','m2'],parent:['m0','m1','m2','r8']},lf:'all',pf:'all',sf:{type:'allow',amt:500,msg:''},
   msgs:[{from:'child',kind:'text',text:'ほしいものが できたよ！ 🎮 新作ゲーム（5,000円）',d:'11/18'},{from:'parent',kind:'stamp',text:'👏',d:'11/18'},{from:'parent',kind:'text',text:'目標、決めたんだね。応援してるよ',d:'11/18'}]}}
 let S;try{S=JSON.parse(localStorage.getItem('mr-proto'))}catch(e){}
 if(!S||S.ver!==VER)S=initial();
@@ -456,7 +470,7 @@ function goalCard(v){const g=goal(),p=prog(),done=p>=1;const tag=v==='child'?'bu
  <div class="gmeta"><span>${Math.round(p*100)}% のぼったよ</span><span>${done?'🎉 おめでとう':'いまのペースで あと'+weeks()+'週間くらい'}</span></div></${tag.split(' ')[0]}>`}
 /* one row of money history, shared by おこづかい帳 (child) and 記録 (parent) */
 function txRow(r,v){let cls='out',icon='❔',title=esc(r.place),sub='',amt='',amtSub='',btn=false;
- if(r.kind==='income'){cls='in';icon='💰';title=esc(r.place)+'から おこづかい';amt='＋'+yen(r.amt);amtSub='はいった'}
+ if(r.kind==='income'){cls='in';icon=r.place==='お父さん'?'💳':'💰';title=esc(r.place)+'から おこづかい';amt='＋'+yen(r.amt);amtSub='はいった'}
  else if(r.kind==='cheer'){cls='in';icon='💌';title=esc(r.place)+'から 応援金';amt='＋'+yen(r.amt);amtSub='はいった'}
  else if(r.kind==='save'){cls='save';icon='⛰';title='ためるに うつした';sub='つかう → ためる（口座）';amt=yen(-r.amt);amtSub='ためた'}
  else if(r.kind==='withdraw'){cls='save';icon='🏧';title='ATMで ひきだした';sub='ためる（口座）から';amt='−'+yen(-r.amt);amtSub='ひきだし'}
@@ -475,7 +489,7 @@ function notifs(v){const out=[];const who=v==='child'?'お父さん':'はると'
  S.msgs.forEach((m,i)=>{if(m.from===v)return;let icon='💬',text;
   if(m.kind==='report'){icon='📮';text=v==='parent'?'はるとから 週1レポートが 届きました':'週1レポートが 届いたよ'}
   else if(m.kind==='stamp'){icon=m.text;text=`${who}から スタンプが ${v==='child'?'とどいたよ':'届きました'}`}
-  else if(m.kind==='gift'){icon='💌';text=`${who}から 応援金 ${yen(m.amt)}${v==='child'?'。ためるに 入ったよ':''}`}
+  else if(m.kind==='gift'){icon='💸';text=`${who}から ${m.label||'応援金'} ${yen(m.amt)}${v==='child'?`。${m.to||'ためる'}に 入ったよ`:''}`}
   else text=`${who}「${esc(m.text)}」`;
   out.push({id:'m'+i,icon,text,d:m.d,go:'fam'})});
  S.records.forEach(r=>{if(v==='parent'){
@@ -572,7 +586,7 @@ function chatView(viewer){const name=w=>w==='child'?'はると':'お父さん';
  return `<div class="chat">${S.msgs.map(m=>{const me=m.from===viewer;
   if(m.kind==='report')return `<div class="msg report"><span class="who">${name(m.from)} ・ ${m.d}</span>${reportCard(m,viewer)}</div>`;
   const cls=m.kind==='stamp'?'stamp':m.kind==='gift'?'gift':'';
-  return `<div class="msg ${me?'me':''}"><span class="who">${me?'あなた':name(m.from)} ・ ${m.d}</span><div class="b ${cls}">${m.kind==='gift'?'💌 応援金 '+yen(m.amt)+' を送りました'+(m.text?'<br>'+esc(m.text):''):esc(m.text)}</div></div>`}).join('')}</div>`}
+  return `<div class="msg ${me?'me':''}"><span class="who">${me?'あなた':name(m.from)} ・ ${m.d}</span><div class="b ${cls}">${m.kind==='gift'?'💸 '+(m.label||'応援金')+' '+yen(m.amt)+' を送りました'+(m.to?'（'+m.to+'へ）':'')+(m.text?'<br>'+esc(m.text):''):esc(m.text)}</div></div>`}).join('')}</div>`}
 function cFam(){return `<h2>かぞく</h2><p class="hint">ことばは えらぶだけ。こまったら「そうだん」も できるよ</p>${chatView('child')}`}
 function composer(viewer){const tpl=viewer==='child'?KID_TPL:PAR_TPL;return `<div class="composer"><span class="lab">${viewer==='child'?'えらんで おくる':'テンプレートから送る'}</span><div class="tpls">${viewer==='parent'?'<button class="tpl act" data-act="openCheer">👏 応援する</button>':'<button class="tpl act" data-act="sayStamp" data-v="😊">😊</button><button class="tpl act" data-act="sayStamp" data-v="🙏">🙏</button>'}${tpl.map(t=>`<button class="tpl" data-act="say" data-v="${t}">${t}</button>`).join('')}</div></div>`}
 
@@ -607,6 +621,27 @@ function sheetNotif(){const list=notifs(S.mode);const un=S.sheet.unread||[];
 
 const RESET_ROW='<button class="setting" data-act="reset" style="text-align:left;width:100%"><div class="l"><span>デモを最初の状態にもどす</span><b>リセット ›</b></div><div class="n">例の金額・記録・チャットを、はじめの状態にもどします</div></button>';
 const _pSet=pSet;pSet=function(){return _pSet()+RESET_ROW};
+
+/* ---------- parent: 送金 ---------- */
+const SEND_TYPES={allow:{name:'おこづかい',icon:'💳',to:'つかう',where:'カード（つかう）',desc:'カードで つかえる お金'},cheer:{name:'応援金',icon:'⛰',to:'ためる',where:'口座（ためる）',desc:'目標のために ためる お金'}};
+const SEND_MSG={allow:['今月の おこづかいだよ','たいせつに つかってね','おつかい ありがとう'],cheer:['目標まで あと少しだね','がんばってるね','その調子！']};
+function pSend(){const f=S.sf,t=SEND_TYPES[f.type];const cur=f.type==='allow'?S.spend:S.save;
+ const hist=S.records.filter(r=>r.place==='お父さん'&&(r.kind==='income'||r.kind==='cheer')).slice(0,4);
+ return `<h2>送金</h2><p class="hint">はるとの カードや 口座に お金を送ります</p>
+ <div class="stypes" role="group" aria-label="送金の種類">${Object.entries(SEND_TYPES).map(([k,v])=>`<button data-act="sfType" data-v="${k}" aria-pressed="${f.type===k}"><span class="si" aria-hidden="true">${v.icon}</span><b>${v.name}</b><small>${v.where}に 入る</small></button>`).join('')}</div>
+ <div class="sto"><div><small>送り先</small><b>はると ・ ${t.where}</b></div><div class="stoa"><small>いま</small><b>${yen(cur)}</b><span>→ ${yen(cur+f.amt)}</span></div></div>
+ <div class="field"><span class="lbl">金額</span>
+ <div class="amtbox"><button data-act="sfAmt" data-v="-100" aria-label="100円へらす">－</button><output>${yen(f.amt)}</output><button data-act="sfAmt" data-v="100" aria-label="100円ふやす">＋</button></div>
+ <div class="chips">${[300,500,1000,3000].map(n=>`<button class="chip" data-act="sfSet" data-v="${n}" aria-pressed="${f.amt===n}">${yen(n)}</button>`).join('')}</div></div>
+ <div class="field"><span class="lbl">ひとこと（任意・チャットに届きます）</span><div class="chips">${['',...SEND_MSG[f.type]].map(m=>`<button class="chip" data-act="sfMsg" data-v="${m}" aria-pressed="${f.msg===m}">${m||'なし'}</button>`).join('')}</div></div>
+ <button class="btn sky" data-act="sendAsk" ${f.amt<=0?'disabled':''}>${yen(f.amt)}を 送金する</button>
+ <p class="hint" style="text-align:center">送金元：お父さんの口座（セブン銀行）・手数料はかかりません</p>
+ ${hist.length?`<section class="recent"><div class="sec-h"><span>さいきんの 送金</span><button class="link" style="color:var(--sky)" data-act="ptab" data-v="log">記録で見る ›</button></div>${hist.map(r=>txRow(r,'parent')).join('')}</section>`:''}`}
+function sheetSendOk(){const f=S.sf,t=SEND_TYPES[f.type];
+ return `<div class="grab"></div><h2>送金の 確認</h2>
+ <div class="sconf"><small>${t.icon} ${t.name}</small><b>${yen(f.amt)}</b></div>
+ <div class="setting">${[['送り先','はると'],['入る場所',t.where],['ひとこと',f.msg||'なし'],['送金元','お父さんの口座（セブン銀行）']].map(([a,b])=>`<div class="l"><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+ <button class="btn sky" data-act="sendGo">送金する</button><button class="link" style="text-align:center;color:var(--sky)" data-act="closeSheet">やめる</button>`}
 /* ---------- sheets ---------- */
 function sheetMove(){const v=S.sheet.v;const after=Math.min((S.save+v)/goal().price,1);
  return `<div class="grab"></div><h2>ためるに うつす</h2><p class="hint">うつしたお金は、はるとの口座（セブン銀行）に よきんされるよ</p>
@@ -633,21 +668,21 @@ function sheetCash(){const f=S.sheet.f;return `<div class="grab"></div><h2>げ�
  ${S.sheet.err?`<span class="err">${S.sheet.err}</span>`:''}<button class="btn mint" data-act="saveCash">きろくする</button><button class="link" style="text-align:center" data-act="closeSheet">やめる</button>`}
 function sheetCheer(){const f=S.sheet.f;return `<div class="grab"></div><h2>はるとを 応援する</h2><p class="hint">「かぞく」のチャットに届きます</p>
  <div class="field"><span class="lbl">スタンプ</span><div class="chips">${STAMPS.map(s=>`<button class="chip" data-act="pick" data-k="stamp" data-v="${s}" aria-pressed="${f.stamp===s}">${s}</button>`).join('')}</div></div>
- <div class="field"><span class="lbl">応援金（任意）</span><div class="chips">${[0,100,300,500].map(n=>`<button class="chip" data-act="pick" data-k="gift" data-v="${n}" aria-pressed="${String(f.gift)===String(n)}">${n?yen(n):'なし'}</button>`).join('')}</div><span class="hint">応援金は、はるとの「ためる」に入ります</span></div>
+ <button class="setting" data-act="toSend" style="text-align:left;width:100%"><div class="l"><span>💸 応援金も送る</span><b>送金へ ›</b></div><div class="n">応援金は「送金」から送れます。はるとの「ためる」に入ります</div></button>
  <div class="field"><span class="lbl">ひとこと（任意）</span><div class="chips">${['','目標まであと少しだね','その調子！','週末いっしょに行こう'].map(t=>`<button class="chip" data-act="pick" data-k="msg" data-v="${t}" aria-pressed="${(f.msg||'')===t}">${t||'なし'}</button>`).join('')}</div></div>
  <button class="btn sky" data-act="sendCheer">送る</button><button class="link" style="text-align:center;color:var(--sky)" data-act="closeSheet">やめる</button>`}
 
 /* ---------- render ---------- */
 const app=document.getElementById('app');
-function tabs(viewer){const list=viewer==='child'?[['home','🏠','ホーム'],['wish','⭐','ほしいもの'],['fam','💬','かぞく'],['rec','📒','おこづかい帳'],['rev','📊','ふりかえり']]:[['home','🏠','ホーム'],['log','📒','記録'],['fam','💬','かぞく'],['set','⚙️','せってい']];
+function tabs(viewer){const list=viewer==='child'?[['home','🏠','ホーム'],['wish','⭐','ほしいもの'],['fam','💬','かぞく'],['rec','📒','おこづかい帳'],['rev','📊','ふりかえり']]:[['home','🏠','ホーム'],['log','📒','記録'],['send','💸','送金'],['fam','💬','かぞく'],['set','⚙️','せってい']];
  const cur=viewer==='child'?S.tab:S.ptab;const act=viewer==='child'?'tab':'ptab';const u=unreadFor(viewer);const odd=list.length%2===1;
- return `<nav class="tabs" style="--n:${list.length}">${list.map(([k,i,l])=>`<button class="${k==='fam'&&odd?'center':''}" data-act="${act}" data-v="${k}" ${k===cur?'aria-current="page"':''}><span class="i" aria-hidden="true">${i}</span>${l}${k==='fam'&&u&&cur!=='fam'?`<span class="badge">${u}</span>`:''}${k==='rec'&&viewer==='child'&&todoN()?`<span class="badge">${todoN()}</span>`:''}</button>`).join('')}</nav>`}
+ return `<nav class="tabs" style="--n:${list.length}">${list.map(([k,i,l])=>`<button class="${k===(viewer==='child'?'fam':'send')&&odd?'center':''}" data-act="${act}" data-v="${k}" ${k===cur?'aria-current="page"':''}><span class="i" aria-hidden="true">${i}</span>${l}${k==='fam'&&u&&cur!=='fam'?`<span class="badge">${u}</span>`:''}${k==='rec'&&viewer==='child'&&todoN()?`<span class="badge">${todoN()}</span>`:''}</button>`).join('')}</nav>`}
 function render(){
  const child=S.mode==='child';app.className='app'+(child?'':' parent');let body,foot='';
  if(child){const v={goal:cGoal,atmGuide:cAtmGuide,atm:cAtm,done:cDone}[S.view];
   if(v)body=v();else{if(S.tab==='fam')S.seenC=S.msgs.length;body={home:cHome,wish:cWish,rec:cRec,rev:cRev,fam:cFam}[S.tab]();foot=(S.tab==='fam'?composer('child'):'')+tabs('child')}}
- else{if(S.ptab==='fam')S.seenP=S.msgs.length;body={home:pHome,log:pLog,fam:pFam,set:pSet}[S.ptab]();foot=(S.ptab==='fam'?composer('parent'):'')+tabs('parent')}
- const sh=S.sheet?`<div class="sheet-bg" data-act="bg"><div class="sheet ${['stamp','cash'].includes(S.sheet.type)?'minty':''}" role="dialog" aria-modal="true">${{move:sheetMove,stamp:sheetStamp,add:sheetAdd,cash:sheetCash,cheer:sheetCheer,acct:sheetAcct,notif:sheetNotif}[S.sheet.type]()}</div></div>`:'';
+ else{if(S.ptab==='fam')S.seenP=S.msgs.length;body={home:pHome,log:pLog,send:pSend,fam:pFam,set:pSet}[S.ptab]();foot=(S.ptab==='fam'?composer('parent'):'')+tabs('parent')}
+ const sh=S.sheet?`<div class="sheet-bg" data-act="bg"><div class="sheet ${['stamp','cash'].includes(S.sheet.type)?'minty':''}" role="dialog" aria-modal="true">${{move:sheetMove,stamp:sheetStamp,add:sheetAdd,cash:sheetCash,cheer:sheetCheer,acct:sheetAcct,notif:sheetNotif,sendok:sheetSendOk}[S.sheet.type]()}</div></div>`:'';
  const fid=document.activeElement&&document.activeElement.id;
  app.innerHTML=`<div class="scroll" id="scroll">${body}</div>`+foot+sh+(S.toast?`<div class="toast" role="status">${S.toast}</div>`:'');
  if((child&&S.tab==='fam'&&!S.view)||(!child&&S.ptab==='fam')){const sc=document.getElementById('scroll');sc.scrollTop=sc.scrollHeight}
@@ -694,6 +729,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'switchTo':S.mode=v;S.sheet=null;S.toast=null;clearTimeout(tt);if(v==='child'){S.tab='home';S.view=null}else S.ptab='home';break;
  case 'lf':S.lf=v;break;
  case 'pf':S.pf=v;break;
+ case 'toSend':S.sheet=null;S.ptab='send';S.sf.type='cheer';break;
+ case 'sfType':S.sf.type=v;S.sf.msg='';break;
+ case 'sfAmt':S.sf.amt=Math.max(0,Math.min(30000,S.sf.amt+Number(v)));break;
+ case 'sfSet':S.sf.amt=Number(v);break;
+ case 'sfMsg':S.sf.msg=v;break;
+ case 'sendAsk':if(S.sf.amt>0)S.sheet={type:'sendok'};break;
+ case 'sendGo':{const f=S.sf,t=SEND_TYPES[f.type];if(f.type==='allow')S.spend+=f.amt;else S.save+=f.amt;
+   S.records.unshift({id:nextId++,d:now(),place:'お父さん',amt:f.amt,kind:f.type==='allow'?'income':'cheer'});
+   post('parent','gift',f.msg,{amt:f.amt,label:t.name,to:t.to});
+   S.sheet=null;toast(`💸 はるとの「${t.to}」に ${yen(f.amt)} 送金しました`);f.msg='';break}
  case 'withdraw':{const g=goal();S.save-=g.price;S.records.unshift({id:nextId++,d:'11/29',place:'セブン銀行ATM',amt:-g.price,kind:'withdraw'});S.view='done';break}
  case 'next':S.wishes.shift();S.records.unshift({id:nextId++,d:now(),place:'目標',amt:0,kind:'goal',goal:goal().name});S.view=null;S.tab='wish';toast('⭐ つぎの 1位を えらぼう');break;
  }
