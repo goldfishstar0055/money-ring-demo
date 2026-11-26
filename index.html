@@ -263,6 +263,122 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .desk .url{font:500 12px var(--mono);word-break:break-all}
 .desk .note{font-size:13px}
 </style>
+
+<style>
+:root{--mt-sky1:#DCEEFB;--mt-sky2:#F5FAFE;--mt-hill:#CFE6D7;--mt-snow:#FFFFFF;--mt-trail:#B9AFA6;--plus:#23805F;--minus:#D2553A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mt-sky1:#22303B;--mt-sky2:#2A3843;--mt-hill:#2E4A3B;--mt-snow:#DDE6EC;--mt-trail:#6E655D;--plus:#7FDDB8;--minus:#FF8A73}}
+:root[data-theme="dark"]{--mt-sky1:#22303B;--mt-sky2:#2A3843;--mt-hill:#2E4A3B;--mt-snow:#DDE6EC;--mt-trail:#6E655D;--plus:#7FDDB8;--minus:#FF8A73}
+.scroll{padding-top:calc(env(safe-area-inset-top,0px) + 12px);gap:16px}
+/* home header */
+.hh{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;color:#fff}
+.av.child{background:var(--coral)}.av.parent{background:var(--sky)}.av svg{width:24px;height:24px}
+.hht{flex:1;min-width:0}.hht small{display:block;font-size:11px;color:var(--muted);font-weight:700}.hht b{font-size:18px;font-weight:900}
+.bell{width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative;color:var(--ink);flex:0 0 auto}
+.bell svg{width:22px;height:22px}.bell .badge{top:-2px;right:-4px}
+/* goal card */
+.goal{background:var(--surface);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px;width:100%;text-align:left;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(60,40,20,.35)}
+.gtop{display:flex;align-items:center;gap:12px}
+.gemo{width:48px;height:48px;border-radius:14px;background:var(--coral-soft);display:grid;place-items:center;font-size:28px;font-family:var(--adult);flex:0 0 auto}
+.gtop small{display:block;font-size:11px;color:var(--muted);font-weight:700}.gtop b{font-size:17px;font-weight:900}
+.gprice{margin-left:auto;text-align:right;font-size:11px;color:var(--muted);font-weight:700}
+.gprice b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mt2{width:100%;height:auto;display:block}
+.gleft{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
+.gleft span{font-weight:700;color:var(--muted);font-size:14px}
+.gleft b{font-size:36px;line-height:1.1;font-weight:900;color:var(--coral-ink);font-variant-numeric:tabular-nums}
+.gbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#F7B267,var(--coral))}
+.gmeta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);font-weight:700}
+/* wallet: amount sits right above its own action */
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:900;padding:0 4px;margin-bottom:8px}
+.sec-h small{font-size:12px;color:var(--muted);font-weight:700}
+.pockets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pocket{border-radius:22px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pocket.save{background:var(--coral-soft)}.pocket.rec{background:var(--mint-soft)}
+.pk{display:flex;align-items:center;gap:6px;font-weight:900;font-size:14px}
+.pk small{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700}
+.pocket .amt{font-size:28px;font-weight:900;line-height:1.25;font-variant-numeric:tabular-nums;margin:2px 0 10px}
+.pocket.save .amt{color:var(--coral-ink)}.pocket.rec .amt{color:var(--mint-ink)}
+.pocket .pbtn{width:100%;flex-direction:row;justify-content:center;padding:16px 6px;font-size:16px;border-radius:16px}
+.pbtn .badge{top:-8px;right:-6px}
+/* ledger */
+.ledsum{background:var(--surface);border-radius:22px;padding:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:center}
+.lsmain small,.lsio small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.lsmain b{display:block;font-size:30px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.lsmain span{font-size:11px;color:var(--muted)}
+.lsio{display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line);padding-left:12px}
+.lsio b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+.lsio .in b,.sum3 .in b,.tx.in .ta{color:var(--plus)}.lsio .out b,.sum3 .out b,.tx.out .ta{color:var(--minus)}.sum3 .save b,.tx.save .ta{color:var(--coral-ink)}
+.ledact{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.pbtn.sm{flex-direction:row;justify-content:center;padding:14px 6px;font-size:15px;border-radius:16px}
+.pbtn.ghostb{flex-direction:row;justify-content:center;background:var(--surface);color:var(--muted);border:2px dashed var(--line);font-size:13px;border-radius:16px}
+.todonote{margin:0;font-size:12px;font-weight:700;color:var(--coral-ink);background:var(--coral-soft);border-radius:12px;padding:8px 12px}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{flex:1;padding:8px 0;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--phone)}
+.day{font-size:12px;font-weight:900;color:var(--muted);padding:0 4px;margin:2px 0 -8px}
+.tx{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:16px;padding:10px 12px;width:100%;text-align:left}
+.tx .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:0 0 auto;background:var(--phone);font-family:var(--adult)}
+.tx.in .ti{background:var(--mint-soft)}.tx.save .ti{background:var(--coral-soft)}
+.tx .tt{flex:1;min-width:0}.tx .tt b{display:block;font-size:14px;font-weight:700}
+.tx .tt span{display:block;font-size:11px;color:var(--muted);line-height:1.5}
+.tx .ta{text-align:right;font-weight:900;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tx .ta small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.tx.todo{background:var(--coral-soft);outline:2px dashed var(--coral);outline-offset:-2px}
+.tx.todo .tt span{color:var(--coral-ink);font-weight:700}
+.tx.goal{background:transparent;border:1.5px dashed var(--line)}
+.recent{display:flex;flex-direction:column;gap:8px}.recent .sec-h{margin-bottom:0}
+.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sum3 div{background:var(--surface);border-radius:16px;padding:10px 6px;text-align:center}
+.sum3 small{display:block;font-size:11px;color:var(--muted);font-weight:700}.sum3 b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+/* notifications + account */
+.nt{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:16px;padding:12px;width:100%;text-align:left}
+.nt.new{background:var(--coral-soft)}.parent .nt.new{background:var(--sky-soft)}
+.ni{font-size:22px;width:32px;text-align:center;font-family:var(--adult);flex:0 0 auto}
+.nx{flex:1;min-width:0}.nx b{display:block;font-size:14px;line-height:1.5;font-weight:700}.nx small{font-size:11px;color:var(--muted)}
+.ndot{width:9px;height:9px;border-radius:50%;background:#E0483A;flex:0 0 auto}
+.acc{display:flex;flex-direction:column;align-items:center;gap:2px}
+.av.big{width:76px;height:76px}.av.big svg{width:40px;height:40px}
+.sheet .setting .l{padding:4px 0}
+.accsw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.accsw button{border:2px solid var(--line);border-radius:16px;padding:12px;font-weight:900;font-size:15px;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:2px}
+.accsw small{font-size:11px;color:var(--muted);font-weight:700}
+.accsw button[aria-pressed="true"]{border-color:var(--coral);background:var(--coral-soft)}
+.parent .accsw button[aria-pressed="true"]{border-color:var(--sky);background:var(--sky-soft)}
+/* celebration */
+.cel{position:absolute;inset:0;z-index:8;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--kid);
+  background:radial-gradient(circle at 50% 16%,#FFE7A3 0,#FFB54F 20%,#F2843F 46%,#CF4A28 100%)}
+.rays{position:absolute;left:50%;top:16%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 7deg,transparent 7deg 18deg)}
+.conf i{position:absolute;top:-24px;border-radius:2px;opacity:.95}
+.cel-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-size:24px;line-height:1}
+.cel-in{position:relative;z-index:1;width:100%;max-height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+  padding:calc(env(safe-area-inset-top,0px) + 40px) 20px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.medal{position:relative;width:148px;height:148px;border-radius:50%;display:grid;place-items:center;font-size:70px;font-family:var(--adult);
+  background:radial-gradient(circle at 35% 28%,#FFFBE0,#F9D45C 50%,#D29A2A 100%);box-shadow:0 0 0 8px rgba(255,255,255,.4),0 0 0 16px rgba(255,214,110,.35),0 24px 40px -12px rgba(110,40,0,.55)}
+.medal em{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:#C9622F;color:#fff;font:900 13px var(--adult);letter-spacing:.25em;padding:5px 12px 5px 15px;border-radius:999px;font-style:normal;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+.cel h2{font-size:44px;line-height:1.15;font-weight:900;margin:8px 0 0;color:#fff;text-shadow:0 0 2px #A8411C,0 3px 0 #A8411C,0 10px 24px rgba(90,20,0,.55)}
+.cel-amt{background:#fff;color:var(--paper-ink);border-radius:22px;padding:14px 26px;display:flex;flex-direction:column;align-items:center;box-shadow:0 14px 30px -14px rgba(110,40,0,.6)}
+.cel-amt small{font-size:13px;font-weight:700;color:#8B847E}
+.cel-amt b{font-size:42px;line-height:1.15;font-weight:900;color:#C9622F;font-variant-numeric:tabular-nums}
+.cel-amt span{font-size:13px;font-weight:700;color:#2F9E78}
+.cel-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:340px}
+.cel-stats div{background:rgba(255,255,255,.22);border-radius:16px;padding:10px 4px}
+.cel-stats b{display:block;font-size:24px;font-weight:900}.cel-stats small{font-size:11px;font-weight:700}
+.cel-msg{background:rgba(255,255,255,.92);color:#2E2A27;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.6;max-width:340px}
+.cel-go{background:#fff!important;color:#C9622F!important;max-width:340px;box-shadow:0 10px 24px -10px rgba(110,40,0,.6)}
+@media (prefers-reduced-motion:no-preference){
+  .rays{animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+  .conf i{animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite}
+  @keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+  .medal{animation:medal .9s cubic-bezier(.2,1.6,.4,1) both,float 3s ease-in-out .9s infinite}
+  @keyframes medal{from{transform:scale(.2) rotate(-20deg);opacity:0}}@keyframes float{50%{transform:translateY(-6px)}}
+  .cel h2,.cel-amt,.cel-stats,.cel-msg,.cel-go{animation:rise .6s ease both}
+  .cel h2{animation-delay:.3s}.cel-amt{animation-delay:.45s}.cel-stats{animation-delay:.6s}.cel-msg{animation-delay:.75s}.cel-go{animation-delay:.9s}
+  @keyframes rise{from{transform:translateY(16px);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -280,7 +396,7 @@ const SHOPS=[['駄菓子屋',120],['コンビニ',150],['本屋さん',480],['�
 const em=c=>(CATS.find(x=>x[0]===c)||['','・'])[1];
 const ccol=c=>c==='未記入'?'var(--paper-rule)':(CATS.find(x=>x[0]===c)||[,,'#999'])[2];
 const yen=n=>n.toLocaleString('ja-JP')+'円';
-const VER=2;
+const VER=3;
 function initial(){return{ver:VER,
   mode:'child',tab:'home',ptab:'home',view:null,sheet:null,toast:null,
   spend:800,save:1000,shop:0,seenC:3,seenP:3,
@@ -289,10 +405,12 @@ function initial(){return{ver:VER,
     {id:1,d:'11/20',place:'駄菓子屋',amt:-500,cat:'おかし・ジュース',why:null,feel:null,show:true,todo:true},
     {id:2,d:'11/19',place:'コンビニ',amt:-150,cat:null,why:null,feel:null,show:true,todo:true},
     {id:3,d:'11/18',place:'ためるに うつした',amt:-300,kind:'save'},
+    {id:8,d:'11/18',place:'目標',amt:0,kind:'goal',goal:'新作ゲーム'},
     {id:4,d:'11/17',place:'げんきん（手入力）',amt:-200,cat:'プレゼント',why:'ともだちと',feel:'買ってよかった',show:true},
     {id:5,d:'11/16',place:'駄菓子屋',amt:-150,cat:'おかし・ジュース',why:'その場できめた',feel:'ちょっとこうかい',show:true},
     {id:6,d:'11/16',place:'コンビニ',amt:-150,cat:'おかし・ジュース',why:'その場できめた',feel:'ふつう',show:true},
     {id:7,d:'11/15',place:'おばあちゃん',amt:3000,kind:'income'}],
+  read:{child:['m0','m1','m2'],parent:['m0','m1','m2','r8']},lf:'all',pf:'all',
   msgs:[{from:'child',kind:'text',text:'ほしいものが できたよ！ 🎮 新作ゲーム（5,000円）',d:'11/18'},{from:'parent',kind:'stamp',text:'👏',d:'11/18'},{from:'parent',kind:'text',text:'目標、決めたんだね。応援してるよ',d:'11/18'}]}}
 let S;try{S=JSON.parse(localStorage.getItem('mr-proto'))}catch(e){}
 if(!S||S.ver!==VER)S=initial();
@@ -323,25 +441,64 @@ function mountain(p,done,showNow){const w=300,h=110,bx=20,by=h-14,px=w*.66,py=30
  return `<div class="mtw">${svg}${showNow?`<span class="now" style="left:${mx/w*100}%;top:${(my-12)/h*100}%">いま ${yen(S.save)}</span>`:''}</div>`}
 const today='2026.11.26';
 
+
+const PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/></svg>';
+const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
+function homeHead(v){const u=notifUnread(v);const kid=v==='child';
+ return `<div class="hh"><button class="av ${v}" data-act="acct" aria-label="アカウント">${PERSON}</button><div class="hht"><small>${kid?'はるとの おさいふ':'はるとを 見守り中'}</small><b>${kid?'こんにちは、はると':'お父さん'}</b></div><button class="bell" data-act="notif" aria-label="おしらせ ${u}件">${BELL}${u?`<span class="badge">${u}</span>`:''}</button></div>`}
+function mountain2(p){const w=320,h=112,bx=16,by=h-12,px=w*.7,py=24,mx=bx+(px-bx)*p,my=by+(py-by)*p;
+ return `<svg class="mt2" viewBox="0 0 ${w} ${h}" role="img" aria-label="頂上まで ${Math.round(p*100)}％"><defs><linearGradient id="mtsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mt-sky1)"/><stop offset="1" style="stop-color:var(--mt-sky2)"/></linearGradient></defs><rect width="${w}" height="${h}" rx="16" fill="url(#mtsky)"/><path d="M0 ${h} L${w*.2} ${h*.56} L${w*.34} ${h*.7} L${px} ${py} L${w} ${h*.62} L${w} ${h}Z" style="fill:var(--mt-hill)"/><path d="M${px-20} ${py+18} L${px} ${py} L${px+22} ${py+20} L${px+10} ${py+15} L${px} ${py+24} L${px-8} ${py+13}Z" style="fill:var(--mt-snow)"/><line x1="${bx}" y1="${by}" x2="${px}" y2="${py}" style="stroke:var(--mt-trail)" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><line x1="${bx}" y1="${by}" x2="${mx}" y2="${my}" stroke="#F2885B" stroke-width="5" stroke-linecap="round"/><line x1="${px}" y1="${py}" x2="${px}" y2="${py-20}" style="stroke:var(--ink)" stroke-width="2"/><path d="M${px} ${py-20} l16 5 l-16 5z" fill="#F2885B"/><circle cx="${mx}" cy="${my}" r="9" fill="#F2885B" stroke="#fff" stroke-width="3"/></svg>`}
+function goalCard(v){const g=goal(),p=prog(),done=p>=1;const tag=v==='child'?'button data-act="goal"':'div';
+ return `<${tag} class="goal"><div class="gtop"><span class="gemo" aria-hidden="true">${g.emoji}</span><div><small>${v==='child'?'いまの 目標':'はるとの 目標'}</small><b>${esc(g.name)}</b></div><span class="gprice">目標金額<b>${yen(g.price)}</b></span></div>
+ ${mountain2(p)}
+ <div class="gleft">${done?'<b>頂上に とうちゃく！</b>':`<span>頂上まで あと</span><b>${yen(remain())}</b>`}</div>
+ <div class="gbar" aria-hidden="true"><i style="width:${p*100}%"></i></div>
+ <div class="gmeta"><span>${Math.round(p*100)}% のぼったよ</span><span>${done?'🎉 おめでとう':'いまのペースで あと'+weeks()+'週間くらい'}</span></div></${tag.split(' ')[0]}>`}
+/* one row of money history, shared by おこづかい帳 (child) and 記録 (parent) */
+function txRow(r,v){let cls='out',icon='❔',title=esc(r.place),sub='',amt='',amtSub='',btn=false;
+ if(r.kind==='income'){cls='in';icon='💰';title=esc(r.place)+'から おこづかい';amt='＋'+yen(r.amt);amtSub='はいった'}
+ else if(r.kind==='cheer'){cls='in';icon='💌';title=esc(r.place)+'から 応援金';amt='＋'+yen(r.amt);amtSub='はいった'}
+ else if(r.kind==='save'){cls='save';icon='⛰';title='ためるに うつした';sub='つかう → ためる（口座）';amt=yen(-r.amt);amtSub='ためた'}
+ else if(r.kind==='withdraw'){cls='save';icon='🏧';title='ATMで ひきだした';sub='ためる（口座）から';amt='−'+yen(-r.amt);amtSub='ひきだし'}
+ else if(r.kind==='goal'){cls='goal';icon=r.done?'🏆':'🎯';title=r.done?`目標「${esc(r.goal)}」を たっせい`:`目標を「${esc(r.goal)}」に きめた`}
+ else{const hide=v==='parent'&&r.show===false;icon=r.cat?em(r.cat):'❔';amt='−'+yen(-r.amt);amtSub='つかった';
+  if(v==='child'){btn=true;title=r.cat?r.cat:esc(r.place);sub=r.cat?[esc(r.place),r.why,r.feel].filter(Boolean).join(' ・ ')+(r.show===false?' ・ 🔒':''):'＋ きろくを つける';if(!r.cat)cls+=' todo'}
+  else{title=r.cat?(hide?'🔒 '+r.cat:r.cat):'まだ きろく前';sub=hide?'理由・きもちは ひみつ':r.cat?[esc(r.place),r.why,r.feel].filter(Boolean).join(' ・ ')||esc(r.place):esc(r.place)+' ・ はるとが まだ きろくしていません'}}
+ const inner=`<span class="ti" aria-hidden="true">${icon}</span><span class="tt"><b>${title}</b>${sub?`<span>${sub}</span>`:''}</span>${amt?`<span class="ta">${amt}<small>${amtSub}</small></span>`:''}`;
+ return btn?`<button class="tx ${cls}" data-act="openStamp" data-v="${r.id}">${inner}</button>`:`<div class="tx ${cls}">${inner}</div>`}
+function byDay(rs,v){const days=[];rs.forEach(r=>{let d=days.find(x=>x.d===r.d);if(!d){d={d:r.d,rs:[]};days.push(d)}d.rs.push(r)});return days.map(d=>`<div class="day">${d.d}</div>${d.rs.map(r=>txRow(r,v)).join('')}`).join('')}
+function totals(){const inn=S.records.filter(r=>r.amt>0).reduce((a,r)=>a+r.amt,0),out=S.records.filter(r=>r.amt<0&&!r.kind).reduce((a,r)=>a-r.amt,0),sv=S.records.filter(r=>r.kind==='save').reduce((a,r)=>a-r.amt,0);return{inn,out,sv}}
+function seg(act,cur,list){return `<div class="seg" role="group">${list.map(([k,l])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`}
+const match=(r,f)=>f==='all'||(f==='in'&&r.amt>0)||(f==='out'&&r.amt<0&&!r.kind)||(f==='save'&&(r.kind==='save'||r.kind==='withdraw'))||(f==='goal'&&r.kind==='goal');
+/* notifications */
+function notifs(v){const out=[];const who=v==='child'?'お父さん':'はると';
+ S.msgs.forEach((m,i)=>{if(m.from===v)return;let icon='💬',text;
+  if(m.kind==='report'){icon='📮';text=v==='parent'?'はるとから 週1レポートが 届きました':'週1レポートが 届いたよ'}
+  else if(m.kind==='stamp'){icon=m.text;text=`${who}から スタンプが ${v==='child'?'とどいたよ':'届きました'}`}
+  else if(m.kind==='gift'){icon='💌';text=`${who}から 応援金 ${yen(m.amt)}${v==='child'?'。ためるに 入ったよ':''}`}
+  else text=`${who}「${esc(m.text)}」`;
+  out.push({id:'m'+i,icon,text,d:m.d,go:'fam'})});
+ S.records.forEach(r=>{if(v==='parent'){
+   if(r.kind==='save')out.push({id:'r'+r.id,icon:'⛰',text:`はるとが ためるに ${yen(-r.amt)} うつしました`,d:r.d,go:'log'});
+   if(r.kind==='goal')out.push({id:'r'+r.id,icon:r.done?'🏆':'🎯',text:r.done?`はるとが 目標「${esc(r.goal)}」を たっせいしました`:`はるとが 目標を「${esc(r.goal)}」に しました`,d:r.d,go:'log'});
+   if(r.kind==='withdraw')out.push({id:'r'+r.id,icon:'🏧',text:`はるとが ATMで ${yen(-r.amt)} ひきだしました`,d:r.d,go:'log'});
+   if(!r.kind&&r.amt<=-3000)out.push({id:'r'+r.id,icon:'⚠️',text:`高額の支払い（${yen(-r.amt)}）がありました`,d:r.d,go:'log'});
+  }else if(r.kind==='goal'&&r.done)out.push({id:'r'+r.id,icon:'🏆',text:'頂上に とうちゃく！ おめでとう',d:r.d,go:'goal'})});
+ if(v==='child'){const t=S.records.filter(r=>r.todo);if(t.length)out.push({id:'todo'+t.map(r=>r.id).join('-'),icon:'📒',text:`きろくを まっている おかいものが ${t.length}件 あるよ`,d:'いま',go:'rec'});
+  out.push({id:'weekly-1122',icon:'📊',text:'こんしゅうの ふりかえりが できたよ',d:'11/22',go:'rev'})}
+ const k=d=>d==='いま'?'99/99':d;return out.map((n,i)=>({...n,i})).sort((a,b)=>k(b.d).localeCompare(k(a.d))||b.i-a.i)}
+const notifUnread=v=>notifs(v).filter(n=>!S.read[v].includes(n.id)).length;
 /* ---------- child: HOME ---------- */
-function cHome(){const g=goal();const p=prog();const [t,s,m]=buddyLine();
- return `${buddy(t,s,m)}
- <div class="rwrap"><button class="receipt" data-act="goal" style="width:100%;text-align:left" aria-label="目標のレシート">
-  <div class="rh">はるとの もくひょう明細</div><div class="rm">${today}　No.0012</div><div class="rule"></div>
-  <div class="ln"><span>${g.emoji} ${esc(g.name)}</span><span class="dots"></span><b>${yen(g.price)}</b></div>
-  ${p<1?`<div class="stampmark">いまの<br>ペースで<br>あと${weeks()}週間</div>`:`<div class="stampmark">たっせい！</div>`}
-  ${mountain(p,p>=1,true)}
-  <div class="ln big"><span>頂上まで あと</span><span class="dots"></span><b>${yen(remain())}</b></div>
-  <div class="rule"></div>
-  <div class="ln"><span>おこづかい</span><span class="dots"></span><b>${yen(S.spend+S.save)}</b></div>
-  <div class="ln sub"><span>└ つかう（カード）</span><span class="dots"></span><b>${yen(S.spend)}</b></div>
-  <div class="ln sub"><span>└ ためる（口座）</span><span class="dots"></span><b>${yen(S.save)}</b></div>
-  <div class="barcode" aria-hidden="true"></div>
- </button></div>
- <div class="pillars">
-  <button class="pbtn save" data-act="openMove" ${S.spend<=0||p>=1?'disabled':''}><span class="e" aria-hidden="true">⛰</span>ためるに うつす<small>山を のぼる</small></button>
-  <button class="pbtn rec" data-act="tab" data-v="rec"><span class="e" aria-hidden="true">📒</span>きろくを つける<small>スタンプで いみづけ</small>${todoN()?`<span class="badge">${todoN()}</span>`:''}</button>
- </div>`}
+function cHome(){const p=prog();const t=todoN();
+ return `${homeHead('child')}
+ ${goalCard('child')}
+ <section class="wallet" aria-label="おさいふ"><div class="sec-h"><span>おさいふ</span><small>ぜんぶで ${yen(S.spend+S.save)}</small></div>
+ <div class="pockets">
+  <div class="pocket save"><div class="pk"><span aria-hidden="true">⛰</span>ためる<small>はるとの口座</small></div><b class="amt">${yen(S.save)}</b>
+   <button class="pbtn save" data-act="openMove" ${S.spend<=0||p>=1?'disabled':''}>ためるに うつす</button></div>
+  <div class="pocket rec"><div class="pk"><span aria-hidden="true">💳</span>つかう<small>カード</small></div><b class="amt">${yen(S.spend)}</b>
+   <button class="pbtn rec" data-act="tab" data-v="rec">きろくを つける${t?`<span class="badge">${t}</span>`:''}</button></div>
+ </div></section>`}
 
 /* ---------- child: ほしいもの ---------- */
 function cWish(){const sec=S.wishes.filter(w=>w.secret).length;
@@ -350,16 +507,15 @@ function cWish(){const sec=S.wishes.filter(w=>w.secret).length;
  ${sec?`<div class="secret">🔒 ひみつ ${sec}件は、おうちの人には件数だけ つたわるよ</div>`:''}
  <button class="btn ghost" data-act="openAdd">＋ ほしいものを ついか</button>`}
 
-/* ---------- child: おこづかい帳 (receipt ledger) ---------- */
-function recTags(r){if(r.kind==='save')return '⛰ ためるへ（1位：'+esc(goal().name)+'）';if(r.kind==='income')return '💰 おこづかい';if(r.kind==='cheer')return '💌 お父さんから 応援金';if(r.kind==='withdraw')return '🏧 ATMで ひきだし';
- if(!r.cat)return '＋ おして スタンプを つけよう';const a=[em(r.cat)+' '+r.cat];if(r.why)a.push((WHY.find(x=>x[0]===r.why)||[])[1]+' '+r.why);if(r.feel)a.push((FEEL.find(x=>x[0]===r.feel)||[])[1]+' '+r.feel);else a.push('どうだった？は あとでOK');return a.join(' ・ ')+(r.show===false?' ・ 🔒':'')}
-function cRec(){const days=[];S.records.forEach(r=>{let d=days.find(x=>x.d===r.d);if(!d){d={d:r.d,rs:[]};days.push(d)}d.rs.push(r)});
- const out=S.records.filter(r=>r.amt<0&&!r.kind).reduce((a,r)=>a-r.amt,0),inn=S.records.filter(r=>r.amt>0).reduce((a,r)=>a+r.amt,0);
- return `<h2>おこづかい帳</h2><p class="hint">${todoN()?`スタンプなしが ${todoN()}件。点線の行を おしてね`:'ぜんぶ つけられたね！'}</p>
- <button class="demo" data-act="buy">💳 カードで買いものをする（デモ）<br>→ 金額は じどうで 印字されるよ</button>
- <div class="rwrap"><div class="receipt"><div class="rh">はるとの おこづかい帳</div><div class="rm">2026年11月</div><div class="rule"></div>
- ${days.map(d=>`<div class="lday">${d.d}</div>${d.rs.map(r=>{const can=!r.kind;return `<button class="lrow ${r.todo&&!r.cat?'todo':''}" ${can?`data-act="openStamp" data-v="${r.id}"`:'disabled style="cursor:default"'}><span class="t"><span>${esc(r.place)}</span><b class="${r.amt>0?'plus':''}">${r.amt>0?'＋':'−'}${yen(Math.abs(r.amt))}</b></span><span class="g">${recTags(r)}</span></button>`}).join('')}`).join('')}
- <div class="rule"></div><div class="ln"><span>はいった</span><span class="dots"></span><b>＋${yen(inn)}</b></div><div class="ln"><span>つかった</span><span class="dots"></span><b>−${yen(out)}</b></div><div class="barcode" aria-hidden="true"></div></div></div>
+/* ---------- child: おこづかい帳 ---------- */
+function cRec(){const {inn,out}=totals();const rs=S.records.filter(r=>r.kind!=='goal'&&match(r,S.lf));
+ return `<h2>おこづかい帳</h2>
+ <div class="ledsum"><div class="lsmain"><small>いま つかえる お金</small><b>${yen(S.spend)}</b><span>💳 カード（つかう）</span></div>
+  <div class="lsio"><div class="in"><small>はいった</small><b>＋${yen(inn)}</b></div><div class="out"><small>つかった</small><b>−${yen(out)}</b></div></div></div>
+ <div class="ledact"><button class="pbtn save sm" data-act="openMove" ${S.spend<=0||prog()>=1?'disabled':''}>⛰ ためるに うつす</button><button class="pbtn ghostb" data-act="buy">💳 買いもの（デモ）</button></div>
+ ${todoN()?`<p class="todonote">📒 きろくを まっている おかいものが ${todoN()}件。点線の ところを おしてね</p>`:''}
+ ${seg('lf',S.lf,[['all','ぜんぶ'],['in','はいった'],['out','つかった'],['save','ためた']])}
+ ${rs.length?byDay(rs,'child'):'<p class="hint" style="text-align:center">まだ ないよ</p>'}
  <button class="link" data-act="openCash">＋ げんきんで つかった分を いれる（金額だけでOK）</button>`}
 
 /* ---------- child: ふりかえり ---------- */
@@ -382,9 +538,17 @@ function cRev(){const st=stats();const ad=advice();const tot=st.total||1;const s
  <p class="hint" style="text-align:center">送るのは「見せる」にした きろくだけ。送らなくても、日曜18時に ジャンルと金額だけ とどくよ</p>`}
 
 /* ---------- child flows: goal / ATM ---------- */
-function cGoal(){return `<button class="back" data-act="close">‹ もどる</button>${buddy('頂上に とうちゃく！ やったね！',esc(goal().name)+' '+yen(goal().price)+' たまったよ','wow')}
- <div class="rwrap"><div class="receipt"><div class="rh">もくひょう たっせい証明</div><div class="rm">${today}</div><div class="rule"></div>${mountain(1,true,false)}<div class="ln big"><span>${esc(goal().name)}</span><span class="dots"></span><b>${yen(goal().price)}</b></div><div class="stampmark" style="top:auto;bottom:44px">たっせい！</div><div class="barcode"></div></div></div>
- <button class="btn" data-act="view" data-v="atmGuide">ATMで ひきだす</button>`}
+function cGoal(){const g=goal();const saves=S.records.filter(r=>r.kind==='save').length,stamps=S.records.filter(r=>r.cat).length,cheers=S.msgs.filter(m=>m.from==='parent').length;
+ let conf='';const cols=['#F2885B','#F7CB55','#2F9E78','#3E7FC9','#D96C9B','#FFFFFF'];
+ for(let i=0;i<48;i++){const w=6+(i%3)*3;conf+=`<i style="left:${(i*37)%100}%;animation-delay:${((i*13)%30)/10}s;animation-duration:${2.6+((i*7)%15)/10}s;background:${cols[i%6]};width:${w}px;height:${Math.round(w*1.6)}px"></i>`}
+ return `<div class="cel" role="dialog" aria-label="目標たっせい"><div class="rays" aria-hidden="true"></div><div class="conf" aria-hidden="true">${conf}</div>
+ <button class="cel-x" data-act="close" aria-label="とじる">×</button>
+ <div class="cel-in"><div class="medal"><span aria-hidden="true">${g.emoji}</span><em>GOAL</em></div>
+ <h2>頂上に<br>とうちゃく！</h2>
+ <div class="cel-amt"><small>${esc(g.name)}</small><b>${yen(g.price)}</b><span>ぜんぶ 自分で ためたよ</span></div>
+ <div class="cel-stats"><div><b>${saves}</b><small>ためた 回数</small></div><div><b>${stamps}</b><small>つけた きろく</small></div><div><b>${cheers}</b><small>もらった 応援</small></div></div>
+ <div class="cel-msg">👏 お父さん「おめでとう！ 今度の週末、一緒に おろしに行こう」</div>
+ <button class="btn cel-go" data-act="view" data-v="atmGuide">🏧 ATMで ひきだす</button></div></div>`}
 function cAtmGuide(){return `<button class="back" data-act="view" data-v="goal">‹ もどる</button><h2>ATMで ひきだす</h2><p class="hint">おうちの人と いっしょに いこう</p>
  <div class="steps">${[['ちかくの セブン銀行ATMへ','セブン-イレブン ○○店（じてんしゃで5分）'],['ATMの「スマートフォンでの取引」をおす',''],['アプリで QRコードを よみとる',''],['金額を たしかめて ひきだす','明細票に「目標たっせい」が のるよ']].map(([a,b],i)=>`<div class="step"><div class="n">${i+1}</div><div><b>${a}</b>${b?`<span>${b}</span>`:''}</div></div>`).join('')}</div>
  <button class="btn" data-act="view" data-v="atm">QRコードを よみとる</button>`}
@@ -413,14 +577,33 @@ function cFam(){return `<h2>かぞく</h2><p class="hint">ことばは えらぶ
 function composer(viewer){const tpl=viewer==='child'?KID_TPL:PAR_TPL;return `<div class="composer"><span class="lab">${viewer==='child'?'えらんで おくる':'テンプレートから送る'}</span><div class="tpls">${viewer==='parent'?'<button class="tpl act" data-act="openCheer">👏 応援する</button>':'<button class="tpl act" data-act="sayStamp" data-v="😊">😊</button><button class="tpl act" data-act="sayStamp" data-v="🙏">🙏</button>'}${tpl.map(t=>`<button class="tpl" data-act="say" data-v="${t}">${t}</button>`).join('')}</div></div>`}
 
 /* ---------- parent ---------- */
-function pHome(){const g=goal();const p=prog();const u=unreadFor('parent');
- return `<h2>はるとの おさいふ</h2><p class="hint">見守りモード ・ 明細は週1レポートで届きます</p>
- ${u?`<button class="card" style="background:var(--sky-soft);text-align:left" data-act="ptab" data-v="fam"><b style="color:var(--sky);font-size:13px">💬 はるとから ${u}件の 新しいメッセージ</b><span class="hint" style="margin:0">「かぞく」で見る ›</span></button>`:''}
- <div class="rwrap"><div class="receipt"><div class="rh">はるとの もくひょう明細</div><div class="rm">${today}</div><div class="rule"></div><div class="ln"><span>もくひょう</span><span class="dots"></span><span>${g.emoji} ${esc(g.name)}</span></div>${mountain(p,p>=1,true)}<div class="ln big"><span>頂上まで あと</span><span class="dots"></span><b>${yen(remain())}</b></div><div class="rule"></div><div class="ln sub"><span>つかう（カード）</span><span class="dots"></span><b>${yen(S.spend)}</b></div><div class="ln sub"><span>ためる（口座）</span><span class="dots"></span><b>${yen(S.save)}</b></div></div></div>
- <button class="btn sky" data-act="openCheer">👏 はるとを 応援する</button>`}
+function pHome(){const recent=S.records.filter(r=>r.kind!=='goal').slice(0,3);
+ return `${homeHead('parent')}
+ ${goalCard('parent')}
+ <section class="wallet" aria-label="はるとの おさいふ"><div class="sec-h"><span>はるとの おさいふ</span><small>ぜんぶで ${yen(S.spend+S.save)}</small></div>
+ <div class="pockets"><div class="pocket save"><div class="pk"><span aria-hidden="true">⛰</span>ためる<small>口座</small></div><b class="amt">${yen(S.save)}</b></div>
+ <div class="pocket rec"><div class="pk"><span aria-hidden="true">💳</span>つかう<small>カード</small></div><b class="amt">${yen(S.spend)}</b></div></div></section>
+ <button class="btn sky" data-act="openCheer">👏 はるとを 応援する</button>
+ <section class="recent"><div class="sec-h"><span>さいきんの 記録</span><button class="link" style="color:var(--sky)" data-act="ptab" data-v="log">すべて見る ›</button></div>${recent.map(r=>txRow(r,'parent')).join('')}</section>`}
+function pLog(){const {inn,out,sv}=totals();const rs=S.records.filter(r=>match(r,S.pf));
+ return `<h2>はるとの 記録</h2><p class="hint">これまでの お金の動きが たまっていきます</p>
+ <div class="sum3"><div class="in"><small>はいった</small><b>＋${yen(inn)}</b></div><div class="out"><small>つかった</small><b>−${yen(out)}</b></div><div class="save"><small>ためた</small><b>${yen(sv)}</b></div></div>
+ ${seg('pf',S.pf,[['all','すべて'],['in','はいった'],['out','つかった'],['save','ためた'],['goal','目標']])}
+ ${rs.length?byDay(rs,'parent'):'<p class="hint" style="text-align:center">該当する記録はありません</p>'}
+ <p class="hint">ジャンルと金額はいつでも見られます。理由やきもちは、はるとが「見せる」にしたものだけ表示されます。</p>`}
 function pFam(){return `<h2>かぞく</h2><p class="hint">週1レポートと、はるととのやりとり</p>${chatView('parent')}`}
 function pSet(){return `<h2>せってい</h2>${[['お小遣いのチャージ','その都度 ›','定額（毎月）／その都度、から選べます'],['週1レポートの日時','日曜 18:00 ›','はるとが送らなかった週は、ジャンルと金額だけ自動で届きます'],['見える範囲','ジャンル単位','商品名は、はるとが「見せる」にしたときだけ表示されます（はるとが設定）'],['すぐに知らせる例外','1回3,000円以上 ›','安全のため、高額の支払いだけはすぐに通知します'],['はるとの口座','セブン銀行 ・ 連携済み','「ためる」のお金は子ども名義の口座に預けられます'],['お手伝いボーナス（オプション）','オフ ›','続けたお手伝いにボーナスを出す設定']].map(([a,b,c])=>`<div class="setting"><div class="l"><span>${a}</span><b>${b}</b></div>${c?`<div class="n">${c}</div>`:''}</div>`).join('')}`}
-
+function sheetAcct(){const kid=S.mode==='child';
+ const rows=kid?[['アカウント','はると'],['ためる（口座）','セブン銀行 ・ はると名義'],['つかう（カード）','money ringカード ・ 利用中'],['かぞく','お父さん（保護者）']]:[['アカウント','お父さん ・ 保護者'],['見守っている子ども','はると（小学5年生）'],['プラン','money ring ・ 月額550円'],['チャージ元','登録済みの口座']];
+ return `<div class="grab"></div><div class="acc"><div class="av big ${S.mode}">${PERSON}</div><h2>${kid?'はると':'お父さん'}</h2><p class="hint">${kid?'子ども ・ 小学5年生':'保護者 ・ はるとを 見守り中'}</p></div>
+ <div class="setting">${rows.map(([a,b])=>`<div class="l"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+ <span class="lbl">アカウントを きりかえる（デモ）</span>
+ <div class="accsw"><button data-act="switchTo" data-v="child" aria-pressed="${kid}">👦 はると<small>子ども</small></button><button data-act="switchTo" data-v="parent" aria-pressed="${!kid}">👨 お父さん<small>保護者</small></button></div>
+ ${kid?'':RESET_ROW}
+ <button class="link" style="text-align:center" data-act="closeSheet">とじる</button>`}
+function sheetNotif(){const list=notifs(S.mode);const un=S.sheet.unread||[];
+ return `<div class="grab"></div><h2>おしらせ</h2>${list.length?list.map(n=>`<button class="nt ${un.includes(n.id)?'new':''}" data-act="goNotif" data-v="${n.go}"><span class="ni" aria-hidden="true">${n.icon}</span><span class="nx"><b>${n.text}</b><small>${n.d}</small></span>${un.includes(n.id)?'<i class="ndot" aria-label="未読"></i>':''}</button>`).join(''):'<p class="hint">おしらせは ありません</p>'}
+ <button class="link" style="text-align:center" data-act="closeSheet">とじる</button>`}
 
 const RESET_ROW='<button class="setting" data-act="reset" style="text-align:left;width:100%"><div class="l"><span>デモを最初の状態にもどす</span><b>リセット ›</b></div><div class="n">例の金額・記録・チャットを、はじめの状態にもどします</div></button>';
 const _pSet=pSet;pSet=function(){return _pSet()+RESET_ROW};
@@ -456,17 +639,17 @@ function sheetCheer(){const f=S.sheet.f;return `<div class="grab"></div><h2>は�
 
 /* ---------- render ---------- */
 const app=document.getElementById('app');
-function tabs(viewer){const list=viewer==='child'?[['home','🏠','ホーム'],['wish','⭐','ほしいもの'],['fam','💬','かぞく'],['rec','📒','おこづかい帳'],['rev','📊','ふりかえり']]:[['home','🏠','ホーム'],['fam','💬','かぞく'],['set','⚙️','せってい']];
- const cur=viewer==='child'?S.tab:S.ptab;const act=viewer==='child'?'tab':'ptab';const u=unreadFor(viewer);
- return `<nav class="tabs" style="--n:${list.length}">${list.map(([k,i,l])=>`<button class="${k==='fam'?'center':''}" data-act="${act}" data-v="${k}" ${k===cur?'aria-current="page"':''}><span class="i" aria-hidden="true">${i}</span>${l}${k==='fam'&&u&&cur!=='fam'?`<span class="badge">${u}</span>`:''}${k==='rec'&&todoN()?`<span class="badge">${todoN()}</span>`:''}</button>`).join('')}</nav>`}
+function tabs(viewer){const list=viewer==='child'?[['home','🏠','ホーム'],['wish','⭐','ほしいもの'],['fam','💬','かぞく'],['rec','📒','おこづかい帳'],['rev','📊','ふりかえり']]:[['home','🏠','ホーム'],['log','📒','記録'],['fam','💬','かぞく'],['set','⚙️','せってい']];
+ const cur=viewer==='child'?S.tab:S.ptab;const act=viewer==='child'?'tab':'ptab';const u=unreadFor(viewer);const odd=list.length%2===1;
+ return `<nav class="tabs" style="--n:${list.length}">${list.map(([k,i,l])=>`<button class="${k==='fam'&&odd?'center':''}" data-act="${act}" data-v="${k}" ${k===cur?'aria-current="page"':''}><span class="i" aria-hidden="true">${i}</span>${l}${k==='fam'&&u&&cur!=='fam'?`<span class="badge">${u}</span>`:''}${k==='rec'&&viewer==='child'&&todoN()?`<span class="badge">${todoN()}</span>`:''}</button>`).join('')}</nav>`}
 function render(){
  const child=S.mode==='child';app.className='app'+(child?'':' parent');let body,foot='';
  if(child){const v={goal:cGoal,atmGuide:cAtmGuide,atm:cAtm,done:cDone}[S.view];
   if(v)body=v();else{if(S.tab==='fam')S.seenC=S.msgs.length;body={home:cHome,wish:cWish,rec:cRec,rev:cRev,fam:cFam}[S.tab]();foot=(S.tab==='fam'?composer('child'):'')+tabs('child')}}
- else{if(S.ptab==='fam')S.seenP=S.msgs.length;body={home:pHome,fam:pFam,set:pSet}[S.ptab]();foot=(S.ptab==='fam'?composer('parent'):'')+tabs('parent')}
- const sh=S.sheet?`<div class="sheet-bg" data-act="bg"><div class="sheet ${['stamp','cash'].includes(S.sheet.type)?'minty':''}" role="dialog" aria-modal="true">${{move:sheetMove,stamp:sheetStamp,add:sheetAdd,cash:sheetCash,cheer:sheetCheer}[S.sheet.type]()}</div></div>`:'';
+ else{if(S.ptab==='fam')S.seenP=S.msgs.length;body={home:pHome,log:pLog,fam:pFam,set:pSet}[S.ptab]();foot=(S.ptab==='fam'?composer('parent'):'')+tabs('parent')}
+ const sh=S.sheet?`<div class="sheet-bg" data-act="bg"><div class="sheet ${['stamp','cash'].includes(S.sheet.type)?'minty':''}" role="dialog" aria-modal="true">${{move:sheetMove,stamp:sheetStamp,add:sheetAdd,cash:sheetCash,cheer:sheetCheer,acct:sheetAcct,notif:sheetNotif}[S.sheet.type]()}</div></div>`:'';
  const fid=document.activeElement&&document.activeElement.id;
- app.innerHTML=`<header class="top"><span class="brand">money ring</span><div class="sw" role="group" aria-label="表示する人"><button data-act="mode" data-v="child" aria-pressed="${child}">👦 はると</button><button data-act="mode" data-v="parent" aria-pressed="${!child}">👨 お父さん</button></div></header><div class="scroll" id="scroll">${body}</div>`+foot+sh+(S.toast?`<div class="toast" role="status">${S.toast}</div>`:'');
+ app.innerHTML=`<div class="scroll" id="scroll">${body}</div>`+foot+sh+(S.toast?`<div class="toast" role="status">${S.toast}</div>`:'');
  if((child&&S.tab==='fam'&&!S.view)||(!child&&S.ptab==='fam')){const sc=document.getElementById('scroll');sc.scrollTop=sc.scrollHeight}
  if(fid&&/^(w-|c-)/.test(fid)){const el=document.getElementById(fid);if(el){el.focus();const l=el.value.length;try{el.setSelectionRange(l,l)}catch(e){}}}
  save()}
@@ -489,11 +672,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'mvAmt':S.sheet.v=Math.max(0,Math.min(S.spend,S.sheet.v+Number(v)));break;
  case 'mvSet':S.sheet.v=Math.min(S.spend,Number(v));break;
  case 'doMove':{const n=S.sheet.v;S.spend-=n;S.save+=n;S.records.unshift({id:nextId++,d:now(),place:'ためるに うつした',amt:-n,kind:'save'});S.sheet=null;
-   if(remain()===0){S.view='goal';post('child','text',`🎉 ${goal().name}の 目標を たっせいしたよ！`)}else toast(`⛰ ${yen(n)} うつしたよ。頂上まで あと ${yen(remain())}`);break}
- case 'up':case 'down':{const i=S.wishes.findIndex(w=>w.id==v);const j=a==='up'?i-1:i+1;[S.wishes[i],S.wishes[j]]=[S.wishes[j],S.wishes[i]];if(j===0||i===0)toast(`⛰ 1位の目標が「${esc(goal().name)}」になったよ`);break}
+   if(remain()===0){S.view='goal';S.records.unshift({id:nextId++,d:now(),place:'目標',amt:0,kind:'goal',goal:goal().name,done:true});try{navigator.vibrate&&navigator.vibrate([40,60,120])}catch(e){};post('child','text',`🎉 ${goal().name}の 目標を たっせいしたよ！`)}else toast(`⛰ ${yen(n)} うつしたよ。頂上まで あと ${yen(remain())}`);break}
+ case 'up':case 'down':{const i=S.wishes.findIndex(w=>w.id==v);const j=a==='up'?i-1:i+1;[S.wishes[i],S.wishes[j]]=[S.wishes[j],S.wishes[i]];if(j===0||i===0)S.records.unshift({id:nextId++,d:now(),place:'目標',amt:0,kind:'goal',goal:goal().name});if(j===0||i===0)toast(`⛰ 1位の目標が「${esc(goal().name)}」になったよ`);break}
  case 'openAdd':S.sheet={type:'add',f:{name:'',price:'',type:'もの',vis:'見せる',top:''}};break;
  case 'saveWish':{const f=S.sheet.f;const p=parseInt(String(f.price).replace(/[^0-9]/g,''));if(!f.name.trim()){S.sheet.err='「なまえ」を いれてね';break}if(!p){S.sheet.err='「ねだん」を 数字で いれてね（だいたいでOK）';break}
-   const w={id:nextId++,name:f.name.trim(),price:p,type:f.type,emoji:f.type==='やりたいこと'?'🎈':'🎁',secret:f.vis==='ひみつ'};if(f.top==='1')S.wishes.unshift(w);else S.wishes.push(w);S.sheet=null;toast(f.top==='1'?`⛰ 新しい目標「${esc(w.name)}」を きめたよ`:'⭐ リストに いれたよ');break}
+   const w={id:nextId++,name:f.name.trim(),price:p,type:f.type,emoji:f.type==='やりたいこと'?'🎈':'🎁',secret:f.vis==='ひみつ'};if(f.top==='1'){S.wishes.unshift(w);S.records.unshift({id:nextId++,d:now(),place:'目標',amt:0,kind:'goal',goal:w.name})}else S.wishes.push(w);S.sheet=null;toast(f.top==='1'?`⛰ 新しい目標「${esc(w.name)}」を きめたよ`:'⭐ リストに いれたよ');break}
  case 'buy':{if(S.spend<=0){toast('「つかう」のお金が ないよ');break}const sh=SHOPS[S.shop%SHOPS.length];S.shop++;const n=Math.min(sh[1],S.spend);S.spend-=n;S.records.unshift({id:nextId++,d:now(),place:sh[0],amt:-n,cat:null,why:null,feel:null,show:true,todo:true});toast(`💳 ${sh[0]}で −${yen(n)}。おこづかい帳に じどうで 印字されたよ`);break}
  case 'openStamp':{const r=S.records.find(x=>x.id==v);S.sheet={type:'stamp',id:r.id,f:{cat:r.cat,why:r.why,feel:r.feel,vis:r.show===false?'ひみつ':'見せる'}};break}
  case 'pick':{const k=b.dataset.k;const f=S.sheet.f;f[k]=(f[k]===v&&!['cat','type','vis','stamp','gift','msg'].includes(k))?null:v;if(k==='top'&&f.top===null)f.top='';S.sheet.err=null;break}
@@ -505,8 +688,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'sayStamp':post(S.mode,'stamp',v);break;
  case 'openCheer':S.sheet={type:'cheer',f:{stamp:STAMPS[0],gift:'0',msg:''}};break;
  case 'sendCheer':{const f=S.sheet.f;const g=Number(f.gift)||0;post('parent','stamp',f.stamp.split(' ')[0]);if(f.msg)post('parent','text',f.msg);if(g){post('parent','gift','',{amt:g});S.save+=g;S.records.unshift({id:nextId++,d:now(),place:'お父さん',amt:g,kind:'cheer'})}S.sheet=null;S.ptab='fam';toast('👏 応援を送りました');break}
+ case 'acct':S.sheet={type:'acct'};break;
+ case 'notif':{const ids=notifs(S.mode).map(n=>n.id);const r=S.read[S.mode];S.sheet={type:'notif',unread:ids.filter(i=>!r.includes(i))};ids.forEach(i=>{if(!r.includes(i))r.push(i)});break}
+ case 'goNotif':S.sheet=null;if(S.mode==='child'){if(v==='goal'){if(remain()===0)S.view='goal'}else{S.tab=v;S.view=null}}else S.ptab=v;break;
+ case 'switchTo':S.mode=v;S.sheet=null;S.toast=null;clearTimeout(tt);if(v==='child'){S.tab='home';S.view=null}else S.ptab='home';break;
+ case 'lf':S.lf=v;break;
+ case 'pf':S.pf=v;break;
  case 'withdraw':{const g=goal();S.save-=g.price;S.records.unshift({id:nextId++,d:'11/29',place:'セブン銀行ATM',amt:-g.price,kind:'withdraw'});S.view='done';break}
- case 'next':S.wishes.shift();S.view=null;S.tab='wish';toast('⭐ つぎの 1位を えらぼう');break;
+ case 'next':S.wishes.shift();S.records.unshift({id:nextId++,d:now(),place:'目標',amt:0,kind:'goal',goal:goal().name});S.view=null;S.tab='wish';toast('⭐ つぎの 1位を えらぼう');break;
  }
  render()});
 render();
@@ -529,7 +718,7 @@ render();
  }
  if(!phone&&!standalone&&matchMedia('(min-width:900px)').matches){
   const d=document.getElementById('desk');d.hidden=false;
-  d.innerHTML=`<h1>money ring</h1><p class="sub">はじめてのやりくりを、親と共に後押しするアプリ</p><p>スマホで実際に触るには、このQRコードを読み取ってください。開いたあと「ホーム画面に追加」すると、アプリと同じように全画面で動きます。</p><div class="qr" id="qr"></div><p class="url">${location.href.split('#')[0]}</p><p class="note">上の切り替えで「はると」と「お父さん」の画面を行き来できます。金額や記録はすべて例です。操作した内容は、開いた端末のブラウザにだけ保存されます。</p>`;
+  d.innerHTML=`<h1>money ring</h1><p class="sub">はじめてのやりくりを、親と共に後押しするアプリ</p><p>スマホで実際に触るには、このQRコードを読み取ってください。開いたあと「ホーム画面に追加」すると、アプリと同じように全画面で動きます。</p><div class="qr" id="qr"></div><p class="url">${location.href.split('#')[0]}</p><p class="note">左上のアカウントアイコンから「はると」と「お父さん」を切り替えられます。金額や記録はすべて例です。操作した内容は、開いた端末のブラウザにだけ保存されます。</p>`;
   addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('qr');try{const q=qrcode(0,'M');q.addData(location.href.split('#')[0]);q.make();el.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){el.remove()}});
  }
  if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
